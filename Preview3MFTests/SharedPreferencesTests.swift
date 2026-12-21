@@ -29,4 +29,32 @@ final class SharedPreferencesTests: XCTestCase {
         store.set(true, forKey: SharedPreferences.showModelInfoKey)
         XCTAssertTrue(SharedPreferences.showModelInfo(in: store))
     }
+
+    func testZoomThumbnailsDefaultsToTrueAndRespectsStoredOverride() {
+        let suite = "Preview3MFTests.\(UUID().uuidString)"
+        let store = UserDefaults(suiteName: suite)!
+        defer { store.removePersistentDomain(forName: suite) }
+
+        XCTAssertTrue(SharedPreferences.zoomThumbnails(in: store))
+
+        store.set(false, forKey: SharedPreferences.zoomThumbnailsKey)
+        XCTAssertFalse(SharedPreferences.zoomThumbnails(in: store))
+
+        store.set(true, forKey: SharedPreferences.zoomThumbnailsKey)
+        XCTAssertTrue(SharedPreferences.zoomThumbnails(in: store))
+    }
+
+    func testOrthographicThumbnailsDefaultsToTrueAndRespectsStoredOverride() {
+        let suite = "Preview3MFTests.\(UUID().uuidString)"
+        let store = UserDefaults(suiteName: suite)!
+        defer { store.removePersistentDomain(forName: suite) }
+
+        XCTAssertTrue(SharedPreferences.orthographicThumbnails(in: store))
+
+        store.set(false, forKey: SharedPreferences.orthographicThumbnailsKey)
+        XCTAssertFalse(SharedPreferences.orthographicThumbnails(in: store))
+
+        store.set(true, forKey: SharedPreferences.orthographicThumbnailsKey)
+        XCTAssertTrue(SharedPreferences.orthographicThumbnails(in: store))
+    }
 }
