@@ -22,6 +22,7 @@
 		A100000097 /* ToolpathGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A1 /* ToolpathGeometry.swift */; };
 		A1000000A0 /* SharedPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A2 /* SharedPreferences.swift */; };
 		A100000005 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000011 /* SceneBuilder.swift */; };
+		A1000000A6 /* ZoomableSCNView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A4 /* ZoomableSCNView.swift */; };
 		A100000006 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000020 /* PreviewViewController.swift */; };
 		A100000007 /* ThreeMFParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000010 /* ThreeMFParser.swift */; };
 		A100000092 /* SlicerProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000099 /* SlicerProject.swift */; };
@@ -30,6 +31,7 @@
 		A100000098 /* ToolpathGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A1 /* ToolpathGeometry.swift */; };
 		A1000000A1 /* SharedPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A2 /* SharedPreferences.swift */; };
 		A100000008 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000011 /* SceneBuilder.swift */; };
+		A1000000A7 /* ZoomableSCNView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A4 /* ZoomableSCNView.swift */; };
 		A100000009 /* PreviewExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A300000002 /* PreviewExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A100000010 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = A500000001 /* ZIPFoundation */; };
 		A100000011 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = A500000002 /* ZIPFoundation */; };
@@ -39,6 +41,7 @@
 		A100000022 /* GCodeParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000032 /* GCodeParserTests.swift */; };
 		A100000023 /* ToolpathGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000033 /* ToolpathGeometryTests.swift */; };
 		A100000024 /* SharedPreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000034 /* SharedPreferencesTests.swift */; };
+		A100000025 /* ZoomableSCNViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000035 /* ZoomableSCNViewTests.swift */; };
 		A100000030 /* ThumbnailProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000040 /* ThumbnailProvider.swift */; };
 		A100000031 /* ThreeMFParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000010 /* ThreeMFParser.swift */; };
 		A100000093 /* SlicerProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000099 /* SlicerProject.swift */; };
@@ -108,6 +111,7 @@
 		A2000000A3 /* BinaryGCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryGCode.swift; sourceTree = "<group>"; };
 		A2000000A1 /* ToolpathGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolpathGeometry.swift; sourceTree = "<group>"; };
 		A2000000A2 /* SharedPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPreferences.swift; sourceTree = "<group>"; };
+		A2000000A4 /* ZoomableSCNView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomableSCNView.swift; sourceTree = "<group>"; };
 		A200000020 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		A200000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A200000022 /* PreviewExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PreviewExtension.entitlements; sourceTree = "<group>"; };
@@ -116,6 +120,7 @@
 		A200000032 /* GCodeParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GCodeParserTests.swift; sourceTree = "<group>"; };
 		A200000033 /* ToolpathGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolpathGeometryTests.swift; sourceTree = "<group>"; };
 		A200000034 /* SharedPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPreferencesTests.swift; sourceTree = "<group>"; };
+		A200000035 /* ZoomableSCNViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomableSCNViewTests.swift; sourceTree = "<group>"; };
 		A200000040 /* ThumbnailProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailProvider.swift; sourceTree = "<group>"; };
 		A200000041 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A200000042 /* ThumbnailExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ThumbnailExtension.entitlements; sourceTree = "<group>"; };
@@ -209,6 +214,7 @@
 				A2000000A0 /* GCodeParser.swift */,
 				A2000000A1 /* ToolpathGeometry.swift */,
 				A2000000A2 /* SharedPreferences.swift */,
+				A2000000A4 /* ZoomableSCNView.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -232,6 +238,7 @@
 				A200000032 /* GCodeParserTests.swift */,
 				A200000033 /* ToolpathGeometryTests.swift */,
 				A200000034 /* SharedPreferencesTests.swift */,
+				A200000035 /* ZoomableSCNViewTests.swift */,
 			);
 			path = Preview3MFTests;
 			sourceTree = "<group>";
@@ -436,6 +443,7 @@
 				A100000097 /* ToolpathGeometry.swift in Sources */,
 				A1000000A0 /* SharedPreferences.swift in Sources */,
 				A100000005 /* SceneBuilder.swift in Sources */,
+				A1000000A6 /* ZoomableSCNView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -451,6 +459,7 @@
 				A100000098 /* ToolpathGeometry.swift in Sources */,
 				A1000000A1 /* SharedPreferences.swift in Sources */,
 				A100000008 /* SceneBuilder.swift in Sources */,
+				A1000000A7 /* ZoomableSCNView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -463,6 +472,7 @@
 				A100000022 /* GCodeParserTests.swift in Sources */,
 				A100000023 /* ToolpathGeometryTests.swift in Sources */,
 				A100000024 /* SharedPreferencesTests.swift in Sources */,
+				A100000025 /* ZoomableSCNViewTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
