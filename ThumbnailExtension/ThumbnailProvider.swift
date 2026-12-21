@@ -8,10 +8,11 @@ class ThumbnailProvider: QLThumbnailProvider {
         let url = request.fileURL
         let maximumSize = request.maximumSize
         let scale = request.scale
+        let zoom = SharedPreferences.zoomThumbnails()
 
         if GCodeParser.isGCode(url) {
             do {
-                handler(try gcodeThumbnail(url, maximumSize: maximumSize, scale: scale), nil)
+                handler(try gcodeThumbnail(url, maximumSize: maximumSize, scale: scale, zoom: zoom), nil)
             } catch {
                 handler(nil, error)
             }
@@ -26,11 +27,9 @@ class ThumbnailProvider: QLThumbnailProvider {
             let imageSize = CGSize(width: cgImage.width, height: cgImage.height)
             let reply = QLThumbnailReply(contextSize: maximumSize, drawing: { context -> Bool in
                 let bounds = ThumbnailProvider.bounds(of: context)
-                let drawRect = ThumbnailProvider.embeddedCoverRect(imageSize: imageSize, in: bounds)
-                context.saveGState()
-                context.clip(to: bounds)
-                context.draw(cgImage, in: drawRect)
-                context.restoreGState()
+                ThumbnailProvider.draw(
+                    cgImage, in: ThumbnailProvider.embeddedCoverRect(imageSize: imageSize, in: bounds),
+                    zoom: zoom, bounds: bounds, context: context)
                 if min(maximumSize.width, maximumSize.height) >= 64 {
                     ThumbnailProvider.draw3MFBadge(in: bounds, context: context)
                 }
@@ -46,14 +45,14 @@ class ThumbnailProvider: QLThumbnailProvider {
         if (try? parsed.get().items.isEmpty) ?? true, let path = slicedPrint(url) {
             let scene = SceneBuilder.buildScene(from: path, showBuildPlate: false,
                                                 tubeBudget: Self.thumbnailTubeBudget)
-            handler(snapshotReply(scene, maximumSize: maximumSize, scale: scale), nil)
+            handler(snapshotReply(scene, maximumSize: maximumSize, scale: scale, zoom: zoom), nil)
             return
         }
 
         do {
             let result = try parsed.get()
             let scene = SceneBuilder.buildScene(from: result.items, showBuildPlate: false)
-            handler(snapshotReply(scene, maximumSize: maximumSize, scale: scale), nil)
+            handler(snapshotReply(scene, maximumSize: maximumSize, scale: scale, zoom: zoom), nil)
         } catch {
             handler(nil, error)
         }
@@ -72,13 +71,20 @@ class ThumbnailProvider: QLThumbnailProvider {
     }
 
     /// A still of the scene on a white card.
-    private func snapshotReply(_ scene: SCNScene, maximumSize: CGSize, scale: CGFloat) -> QLThumbnailReply {
+    private func snapshotReply(_ scene: SCNScene, maximumSize: CGSize, scale: CGFloat, zoom: Bool) -> QLThumbnailReply {
         // An icon sits on whatever Finder draws behind it; keep the plain white card.
         scene.background.contents = NSColor.white
 
         // Strip any animations (rotation) — we want a static snapshot
         scene.rootNode.enumerateChildNodes { node, _ in
             node.removeAllActions()
+        }
+        let aspect = maximumSize.width / maximumSize.height
+        switch (zoom, SharedPreferences.orthographicThumbnails()) {
+        case (true, true): ThumbnailFraming.fitOrthographicCamera(in: scene, aspect: aspect)
+        case (true, false): ThumbnailFraming.fitCamera(in: scene, aspect: aspect)
+        case (false, true): ThumbnailFraming.makeOrthographic(scene)
+        case (false, false): break
         }
 
         let pixelSize = CGSize(
@@ -104,15 +110,17 @@ class ThumbnailProvider: QLThumbnailProvider {
     /// The slicer's own picture of the print when it wrote one big enough to be worth
     /// showing, so the icon matches what the slicer shows and looks the same at every size.
     /// Otherwise the toolpath drawn the way the preview draws it.
-    private func gcodeThumbnail(_ url: URL, maximumSize: CGSize, scale: CGFloat) throws -> QLThumbnailReply {
+    private func gcodeThumbnail(_ url: URL, maximumSize: CGSize, scale: CGFloat, zoom: Bool) throws -> QLThumbnailReply {
         if let embedded = GCodeParser.embeddedThumbnail(fileAt: url),
            max(embedded.width, embedded.height) >= Self.smallestUsableEmbeddedThumbnail,
            let source = CGImageSourceCreateWithData(embedded.data as CFData, nil),
            let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil) {
             let imageSize = CGSize(width: cgImage.width, height: cgImage.height)
             return QLThumbnailReply(contextSize: maximumSize, drawing: { context -> Bool in
-                context.draw(cgImage, in: ThumbnailProvider.aspectFit(
-                    imageSize: imageSize, in: ThumbnailProvider.bounds(of: context)))
+                let bounds = ThumbnailProvider.bounds(of: context)
+                ThumbnailProvider.draw(
+                    cgImage, in: ThumbnailProvider.aspectFit(imageSize: imageSize, in: bounds),
+                    zoom: zoom, bounds: bounds, context: context)
                 return true
             })
         }
@@ -125,7 +133,7 @@ class ThumbnailProvider: QLThumbnailProvider {
         // thumbnail extension has the tighter memory limit.
         let scene = SceneBuilder.buildScene(from: path, showBuildPlate: false,
                                             tubeBudget: Self.thumbnailTubeBudget)
-        return snapshotReply(scene, maximumSize: maximumSize, scale: scale)
+        return snapshotReply(scene, maximumSize: maximumSize, scale: scale, zoom: zoom)
     }
 
     /// PrusaSlicer's printer profiles often add a 16 px icon for the printer's own screen
@@ -147,6 +155,17 @@ class ThumbnailProvider: QLThumbnailProvider {
         CGRect(x: 0, y: 0, width: context.width, height: context.height)
             .applying(context.ctm.inverted())
             .standardized
+    }
+
+    /// Draws a slicer's picture at `rect`, or zoomed in on the model in it.
+    private static func draw(_ image: CGImage, in rect: CGRect, zoom: Bool,
+                             bounds: CGRect, context: CGContext) {
+        let zoomed = zoom ? ThumbnailFraming.zoomedRect(for: image, in: bounds, current: rect) : nil
+        context.saveGState()
+        context.clip(to: bounds)
+        context.interpolationQuality = .high
+        context.draw(image, in: zoomed ?? rect)
+        context.restoreGState()
     }
 
     private static func embeddedCoverRect(imageSize: CGSize, in rect: CGRect) -> CGRect {

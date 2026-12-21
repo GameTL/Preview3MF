@@ -1137,6 +1137,77 @@
         }
       }
     },
+    "Crops the empty space around the model. Finder may take a moment to redraw icons it has already made." : {
+      "comment" : "Explanation under the icon zoom checkbox in settings.",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sny die leë ruimte om die model weg. Dit kan 'n rukkie neem voordat Finder bestaande ikone oorteken."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schneidet den leeren Bereich um das Modell ab. Es kann einen Moment dauern, bis der Finder vorhandene Symbole neu zeichnet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorta el espacio vacío alrededor del modelo. El Finder puede tardar un momento en volver a dibujar los iconos existentes."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rajaa pois tyhjän tilan mallin ympäriltä. Finderilta voi kestää hetki piirtää olemassa olevat kuvakkeet uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rogne l’espace vide autour du modèle. Le Finder peut mettre un moment à redessiner les icônes existantes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritaglia lo spazio vuoto intorno al modello. Il Finder potrebbe impiegare un momento per ridisegnare le icone esistenti."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snijdt de lege ruimte rond het model weg. Het kan even duren voordat de Finder bestaande symbolen opnieuw tekent."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorta o espaço vazio à volta do modelo. O Finder pode demorar um momento a redesenhar os ícones existentes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обрезает пустое место вокруг модели. Finder может не сразу перерисовать уже созданные значки."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelin çevresindeki boşluğu kırpar. Finder'ın mevcut simgeleri yeniden çizmesi biraz zaman alabilir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裁掉模型周围的空白区域。访达可能需要片刻才能重绘已有图标。"
+          }
+        }
+      }
+    },
     "Description" : {
       "comment" : "Label in the model details: the description the designer wrote for the model.",
       "localizations" : {
@@ -1275,6 +1346,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "作者"
+          }
+        }
+      }
+    },
+    "Draws models without perspective, so parallel edges stay parallel. Icons that use the slicer's own picture don't change." : {
+      "comment" : "Explanation under the orthographic view checkbox in settings.",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teken modelle sonder perspektief, sodat parallelle rande parallel bly. Ikone wat die snyprogram se eie prent gebruik, verander nie."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeichnet Modelle ohne Perspektive, sodass parallele Kanten parallel bleiben. Symbole mit dem eigenen Bild des Slicers ändern sich nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibuja los modelos sin perspectiva, de modo que los bordes paralelos siguen siendo paralelos. Los iconos que usan la imagen del laminador no cambian."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piirtää mallit ilman perspektiiviä, joten yhdensuuntaiset reunat pysyvät yhdensuuntaisina. Viipalointiohjelman omaa kuvaa käyttävät kuvakkeet eivät muutu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dessine les modèles sans perspective : les arêtes parallèles restent parallèles. Les icônes qui utilisent l’image du slicer ne changent pas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disegna i modelli senza prospettiva, così i bordi paralleli restano paralleli. Le icone che usano l'immagine dello slicer non cambiano."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekent modellen zonder perspectief, zodat evenwijdige randen evenwijdig blijven. Symbolen met de eigen afbeelding van de slicer veranderen niet."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desenha os modelos sem perspetiva, para que as arestas paralelas se mantenham paralelas. Os ícones que usam a imagem do slicer não mudam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рисует модели без перспективы, поэтому параллельные рёбра остаются параллельными. Значки с изображением из слайсера не меняются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelleri perspektifsiz çizer, böylece paralel kenarlar paralel kalır. Dilimleyicinin kendi resmini kullanan simgeler değişmez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以无透视方式绘制模型，平行的边保持平行。使用切片软件自带图片的图标不受影响。"
           }
         }
       }
@@ -3267,6 +3409,77 @@
         }
       }
     },
+    "Use an orthographic view for Finder icons" : {
+      "comment" : "Checkbox in the app's settings. Orthographic: 3D drawn without perspective.",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik 'n ortografiese aansig vir Finder-ikone"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orthografische Ansicht für Finder-Symbole verwenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar una vista ortográfica para los iconos del Finder"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytä ortografista näkymää Finderin kuvakkeissa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser une vue orthographique pour les icônes du Finder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa una vista ortografica per le icone del Finder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orthografische weergave gebruiken voor Finder-symbolen"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar uma vista ortográfica para os ícones do Finder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать ортографический вид для значков в Finder"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder simgeleri için ortografik görünüm kullan"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "访达图标使用正交视图"
+          }
+        }
+      }
+    },
     "XML parsing failed: %@" : {
       "comment" : "Error when the model data inside the file is broken. %@ is a technical message, usually English.",
       "localizations" : {
@@ -3405,6 +3618,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "是"
+          }
+        }
+      }
+    },
+    "Zoom Finder icons to fit the model" : {
+      "comment" : "Checkbox in the app's settings.",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoem Finder-ikone in om by die model te pas"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder-Symbole auf das Modell zoomen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ampliar los iconos del Finder para ajustarlos al modelo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoomaa Finderin kuvakkeet malliin sopiviksi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoomer les icônes du Finder sur le modèle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrandisci le icone del Finder per adattarle al modello"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder-symbolen inzoomen op het model"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ampliar os ícones do Finder para ajustar ao modelo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увеличивать значки в Finder по размеру модели"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder simgelerini modele sığacak şekilde yakınlaştır"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大访达图标以适应模型"
           }
         }
       }

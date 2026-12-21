@@ -33,7 +33,8 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
   OrcaSlicer or PrusaSlicer each show in their own colour; modifiers and negative parts are left out
 - **Light and dark mode** — preview and host app follow the system appearance; light mode uses
   a grey backdrop so pale models stay visible
-- **Finder thumbnails** — rendered icons for `.3mf` and `.gcode` files, reusing the slicer's embedded preview when available
+- **Finder thumbnails** — rendered icons for `.3mf` and `.gcode` files, reusing the slicer's embedded preview when available,
+  zoomed in to fit the model and drawn without perspective (turn either off in the app's Settings)
 - **G-code previews** — press Space on a `.gcode` file from PrusaSlicer, Bambu Studio, OrcaSlicer or Cura
   to see the toolpath drawn as printed lines, coloured by feature (walls, infill, supports) the way the
   slicer shows it, or by filament for a multi-colour print. A slider down the right edge scrubs through
@@ -124,7 +125,8 @@ bundle — and the phase fails silently rather than erroring.
 
 For Finder **thumbnails**, slicers usually bake a rendered PNG into the package — the thumbnail
 extension reuses that embedded image as a fast path and only falls back to SceneKit rendering when
-none is present.
+none is present. Either way the icon is zoomed in on the model: the image is cropped to the part that
+isn't transparent, and the SceneKit camera is moved to where the mesh just fills the frame.
 
 **G-code** is read line by line: only moves that extrude are kept (arcs are flattened), grouped into
 layers by the slicer's layer-change comments, with each line's feature taken from its `;TYPE:` label.
@@ -146,6 +148,7 @@ the slicer embeds at the top of the file, and draw the toolpath when there isn't
 └── Shared/                  # Used by all targets
     ├── ThreeMFParser.swift  # ZIP extraction, XML parsing, metadata, embedded thumbnails
     ├── GCodeParser.swift    # G-code → toolpath, layers, print details, embedded thumbnails
+    ├── ThumbnailFraming.swift # Zooms Finder icons in on the model
     ├── ToolpathGeometry.swift # Toolpath → printed-line geometry
     ├── SceneBuilder.swift   # Mesh → SCNScene with lighting and build-plate grid
     └── ZoomableSCNView.swift # The 3D view: orbit, zoom and pan
