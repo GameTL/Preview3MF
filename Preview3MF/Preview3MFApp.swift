@@ -35,11 +35,32 @@ struct UpdateSettingsView: View {
     @ObservedObject var updater: UpdaterModel
     @AppStorage(SharedPreferences.autoRotateByDefaultKey, store: SharedPreferences.defaults)
     private var autoRotateByDefault = true
+    @AppStorage(SharedPreferences.zoomThumbnailsKey, store: SharedPreferences.defaults)
+    private var zoomThumbnails = true
+    @AppStorage(SharedPreferences.orthographicThumbnailsKey, store: SharedPreferences.defaults)
+    private var orthographicThumbnails = true
 
     var body: some View {
         Form {
             Toggle("Auto-rotate models by default", isOn: $autoRotateByDefault)
             Text("Start 3D previews spinning automatically; you can always pause or resume inside a preview.")
+                .font(.caption)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Divider()
+                .padding(.vertical, 4)
+
+            Toggle("Zoom Finder icons to fit the model", isOn: $zoomThumbnails)
+                .onChange(of: zoomThumbnails) { _ in FinderIcons.refresh() }
+            Text("Crops the empty space around the model. Finder may take a moment to redraw icons it has already made.")
+                .font(.caption)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Toggle("Use an orthographic view for Finder icons", isOn: $orthographicThumbnails)
+                .onChange(of: orthographicThumbnails) { _ in FinderIcons.refresh() }
+            Text("Draws models without perspective, so parallel edges stay parallel. Icons that use the slicer's own picture don't change.")
                 .font(.caption)
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -55,6 +76,19 @@ struct UpdateSettingsView: View {
         }
         .padding(20)
         .frame(width: 440)
+    }
+}
+
+enum FinderIcons {
+    /// Drops the thumbnails macOS has cached. It keeps each until its file changes, so
+    /// without this a new icon setting would only show on new files.
+    static func refresh() {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/qlmanage")
+        process.arguments = ["-r", "cache"]
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+        try? process.run()
     }
 }
 
