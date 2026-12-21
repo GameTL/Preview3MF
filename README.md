@@ -18,7 +18,8 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
   Either way it turns with the model like a turntable
 - **Auto-rotating model** — spins around the vertical axis so you can see all sides, with a
   pause/resume button to freeze it at any angle
-- **Interactive controls** — orbit and zoom with your mouse/trackpad in the preview
+- **Interactive controls** — drag to orbit, scroll or pinch to zoom, and pan with a two-finger
+  click and drag on a trackpad or the middle (or right) button on a mouse
 - **Model info overlay** — triangle count, object count, and dimensions parsed from the file,
   plus the print profile for Bambu Studio / OrcaSlicer / PrusaSlicer projects (printer, nozzle, layer
   height, filament, infill, supports) and, once a plate has been sliced, its estimated print
@@ -149,7 +150,8 @@ the slicer embeds at the top of the file, and draw the toolpath when there isn't
     ├── GCodeParser.swift    # G-code → toolpath, layers, print details, embedded thumbnails
     ├── ThumbnailFraming.swift # Zooms Finder icons in on the model
     ├── ToolpathGeometry.swift # Toolpath → printed-line geometry
-    └── SceneBuilder.swift   # Mesh → SCNScene with lighting and build-plate grid
+    ├── SceneBuilder.swift   # Mesh → SCNScene with lighting and build-plate grid
+    └── ZoomableSCNView.swift # The 3D view: orbit, zoom and pan
 ```
 
 ## Changelog
